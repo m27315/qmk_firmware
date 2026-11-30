@@ -2,7 +2,7 @@
 	"name": "Epomaker TH85",
 	"vendorId": "0x36B0",
 	"productId": "0x305B",
-	"keycodes": ["qmk_lighting"],
+	"keycodes": ["qmk_rgb_matrix_keycodes"],
 	"menus":
 	[
 		{

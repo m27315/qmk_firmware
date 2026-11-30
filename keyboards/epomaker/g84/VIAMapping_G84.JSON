@@ -3,7 +3,7 @@
   "vendorId": "0x36B0",
   "productId": "0x3075",
   "keycodes": [
-    "qmk_lighting"
+    "qmk_rgb_matrix_keycodes"
   ],
   "menus": [
     {
