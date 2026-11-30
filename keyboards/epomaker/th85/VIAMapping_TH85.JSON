@@ -187,9 +187,13 @@
 		{"name": "BAT",      "title": "Querying Battery Status",                 "shortName": "QK_BAT"  },
 		{"name": "WLO",      "title": "Lock WIN",                                "shortName": "QK_WLO"  },
 		{"name": "SIX_N",    "title": "Full-key six-key switch",                 "shortName": "SIX_N"   },
-		{"name": "RTOG",     "title": "Switch the backlight",                    "shortName": "RGB_RTOG"},
-        {"name": "U_EE_CLR", "title": "Customize the reset button",              "shortName": "U_EE_CLR"},
-		{"name": "IOS_SIRI", "title": "Long press to activate Siri",             "shortName": "IOS_SIRI"},
+		{"name": "TEST_CLR", "title": "Cycle LED test colors",                   "shortName": "TEST_CLR"},
+		{"name": "PAIR_24G", "title": "Pair 2.4G dongle",                        "shortName": "PAIR_24G"},
+		{"name": "PAIR_BT1", "title": "Pair Bluetooth channel 1",                "shortName": "PAIR_BT1"},
+		{"name": "PAIR_BT2", "title": "Pair Bluetooth channel 2",                "shortName": "PAIR_BT2"},
+		{"name": "PAIR_BT3", "title": "Pair Bluetooth channel 3",                "shortName": "PAIR_BT3"},
+		{"name": "DEBUG",    "title": "Debug mode switch",                       "shortName": "DEBUG"   },
+		{"name": "MAC_WIN",  "title": "Switch Windows/Mac mode",                 "shortName": "MAC_WIN" },
 		{"name": "LG_TOG",   "title": "Toggle logo lighting on or off",          "shortName": "LG_TOG"  },
 		{"name": "LG_MO",    "title": "Cycle through modes",                     "shortName": "LG_MOD"  },
 		{"name": "LG_RM",    "title": "Cycle through modes in reverse",          "shortName": "LG_RMOD" },
@@ -211,7 +215,8 @@
 		{"name": "SI_VAI",   "title": "side Increase value (brightness)",        "shortName": "SI_VAI"  },
 		{"name": "SI_VAD",   "title": "side Decrease value (brightness)",        "shortName": "SI_VAD"  },
 		{"name": "SI_SPI",   "title": "side Increase effect speed",              "shortName": "SI_SPI"  },
-		{"name": "SI_SPD",   "title": "side Decrease effect speed",              "shortName": "SI_SPD"  }
+		{"name": "SI_SPD",   "title": "side Decrease effect speed",              "shortName": "SI_SPD"  },
+		{"name": "RTOG",     "title": "Switch the backlight",                    "shortName": "RGB_RTOG"}
 	],
 	"matrix": { "rows": 6, "cols": 16 },
 	"layouts": {
