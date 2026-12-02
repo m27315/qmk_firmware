@@ -131,3 +131,38 @@ void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
 #    endif
 }
 #endif
+
+// ponytail: an armed IN packet on this ES32 port gets corrupted into babble (a permanent -75 wedge)
+// when other code runs before the host collects it, so keep the CPU idle, interrupts still masked,
+// until TXRDY clears. Replace with the real fix once the corrupting access is identified.
+static volatile bool usb_tx_guard = true;
+
+void es_usb_lld_start_in_user_callback(uint8_t ep, uint8_t *buf, uint32_t len) {
+    (void)buf;
+    (void)len;
+    if (!usb_tx_guard || ep == 0) return;
+    uint8_t old_index = USB->INDEX;
+    USB->INDEX        = ep;
+    uint8_t frame = USB->FRAME1, frames = 0;
+    // Bounded by frames and by iterations, because frames stop while the host is suspended.
+    for (uint32_t n = 0; n < 20000U && (USB->CSR0L_TXCSRL & USB_TXCSRL_TXRDY_MSK); n++) {
+        if (USB->FRAME1 != frame) {
+            frame = USB->FRAME1;
+            if (++frames >= 3) break;
+        }
+    }
+    USB->INDEX = old_index;
+}
+
+#if defined(VIA_ENABLE)
+#    include "raw_hid.h"
+// VIA command 0xFC: [0xFC, 0] turns the USB TX guard off, [0xFC, 1] on, anything else queries it.
+// Replies [0xFC, state]. The guard is on at every boot.
+bool via_command_kb(uint8_t *data, uint8_t length) {
+    if (data[0] != 0xFC) return false;
+    if (data[1] <= 1) usb_tx_guard = data[1];
+    data[1] = usb_tx_guard;
+    raw_hid_send(data, length);
+    return true;
+}
+#endif
